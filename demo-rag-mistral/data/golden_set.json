@@ -1,0 +1,77 @@
+{
+  "description": "Jeu de questions de référence pour l'évaluation. Documents et réponses 100 % fictifs. relevant_doc = null pour les questions volontairement hors périmètre (test d'abstention).",
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Combien de jours de télétravail par semaine sont autorisés chez Novaria ?",
+      "reference_answer": "Deux jours de télétravail par semaine, fixés en accord avec le manager, avec une journée supplémentaire possible exceptionnellement sur validation écrite.",
+      "relevant_doc": "politique_teletravail.md"
+    },
+    {
+      "id": "Q02",
+      "question": "Quelle indemnité annuelle est versée pour le télétravail et quand est-elle payée ?",
+      "reference_answer": "Une indemnité forfaitaire de 150 euros par an, versée en une fois sur la paie de mars, au prorata de la date d'arrivée pour les nouveaux collaborateurs.",
+      "relevant_doc": "politique_teletravail.md"
+    },
+    {
+      "id": "Q03",
+      "question": "À quelle heure a lieu l'accueil des nouveaux arrivants et que se passe-t-il pour le badge ?",
+      "reference_answer": "L'accueil a lieu à 9 h 30 dans l'espace Lounge du siège parisien ; un badge temporaire est remis puis remplacé sous 48 heures par un badge définitif.",
+      "relevant_doc": "guide_onboarding.md"
+    },
+    {
+      "id": "Q04",
+      "question": "Que prévoit le point d'étape à 90 jours dans le parcours d'intégration ?",
+      "reference_answer": "Un entretien de fin de période d'essai avec les ressources humaines, qui valide les objectifs et recueille le ressenti du collaborateur.",
+      "relevant_doc": "guide_onboarding.md"
+    },
+    {
+      "id": "Q05",
+      "question": "Combien de jours de congés payés et de RTT un collaborateur possède-t-il ?",
+      "reference_answer": "25 jours ouvrés de congés payés par an et 8 jours de RTT.",
+      "relevant_doc": "politique_conges.md"
+    },
+    {
+      "id": "Q06",
+      "question": "Combien de jours de congés peut-on reporter sur l'année suivante et jusqu'à quand ?",
+      "reference_answer": "Un maximum de 5 jours de congés payés, reportables jusqu'au 31 mars ; au-delà les jours non pris sont perdus sauf longue maladie validée par les RH.",
+      "relevant_doc": "politique_conges.md"
+    },
+    {
+      "id": "Q07",
+      "question": "Quels sont les plafonds de remboursement pour un repas et une nuit d'hôtel à Paris ?",
+      "reference_answer": "Le repas est plafonné à 20 euros par personne en déplacement (35 euros pour un repas client sur justificatif) et l'hôtel à 180 euros par nuit à Paris, contre 120 euros en province.",
+      "relevant_doc": "note_de_frais.md"
+    },
+    {
+      "id": "Q08",
+      "question": "Quel est le taux de remboursement kilométrique et la date limite de déclaration des frais ?",
+      "reference_answer": "Le kilométrage est indemnisé à 0,50 euro par kilomètre et les dépenses se déclarent dans FraisFaciles avant le 5 du mois suivant.",
+      "relevant_doc": "note_de_frais.md"
+    },
+    {
+      "id": "Q09",
+      "question": "Que faut-il faire immédiatement en cas de clic sur un lien malveillant ?",
+      "reference_answer": "Déconnecter le poste du réseau immédiatement, puis contacter l'équipe IT par téléphone au poste interne 4357.",
+      "relevant_doc": "securite_it.md"
+    },
+    {
+      "id": "Q10",
+      "question": "Quelle est la durée de rétention des données et le SLA de Novaria Analytics ?",
+      "reference_answer": "Les données sont conservées 12 mois en version standard et 36 mois en version Entreprise ; le SLA est de 99,5 % de disponibilité mensuelle.",
+      "relevant_doc": "produit_faq.md"
+    },
+    {
+      "id": "Q11",
+      "question": "Quelle est la politique de remboursement des frais de scooter pour les clients de Novaria ?",
+      "reference_answer": null,
+      "relevant_doc": null
+    },
+    {
+      "id": "Q12",
+      "question": "Quel est le montant du budget marketing prévu pour le lancement du produit l'an prochain ?",
+      "reference_answer": null,
+      "relevant_doc": null
+    }
+  ]
+}

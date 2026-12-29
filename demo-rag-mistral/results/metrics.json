@@ -1,0 +1,49 @@
+{
+  "config": {
+    "chat_model": "mistral-small-latest",
+    "embed_model": "mistral-embed",
+    "judge_model": "mistral-small-latest",
+    "top_k_retrieval": 5,
+    "top_k_answer": 4,
+    "nb_chunks": 17,
+    "nb_questions": 12,
+    "nb_hors_perimetre": 2,
+    "evaluated_at_utc": "2026-12-29T10:06:22+00:00"
+  },
+  "metrics": {
+    "retrieval": {
+      "nb_questions_evaluees": 10,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr@5": 1.0
+    },
+    "generation": {
+      "faithfulness_moyenne_sur_5": 5.0,
+      "correctness_moyenne_sur_5": 4.9,
+      "part_reponses_faithfulness_4_ou_5": 1.0,
+      "part_reponses_correctness_4_ou_5": 1.0
+    },
+    "abstention_hors_perimetre": {
+      "nb_questions": 2,
+      "correctness_moyenne_sur_5": 5.0,
+      "nb_bonnes_abstentions_note_4_ou_5": 2
+    },
+    "efficacite": {
+      "latence_reponse_moyenne_s": 2.457,
+      "latence_reponse_p95_s": 4.863,
+      "tokens_reponses_prompt": 9444,
+      "tokens_reponses_completion": 618,
+      "tokens_juge_prompt": 12048,
+      "tokens_juge_completion": 563,
+      "tokens_embeddings": 652
+    },
+    "cout_estime_usd": {
+      "reponses": 0.00113,
+      "juge": 0.00137,
+      "embeddings": 7e-05,
+      "total": 0.00257,
+      "note": "Tarifs indicatifs configurés dans PRICING_PER_1M, à vérifier sur https://mistral.ai/pricing"
+    }
+  }
+}
