@@ -78,13 +78,29 @@ def _mean(values: list[float]) -> float | None:
     return round(sum(values) / len(values), 3) if values else None
 
 
+def _mrr_at(details: list[dict], k: int) -> float:
+    if not details:
+        return 0.0
+    reciprocal_ranks = [
+        1 / rank
+        for detail in details
+        if (rank := detail["relevant_doc_rank"]) is not None and rank <= k
+    ]
+    return round(sum(reciprocal_ranks) / len(details), 3)
+
+
 def _cost(model: str, prompt_tokens: int, completion_tokens: int) -> float:
     pricing = PRICING_PER_1M.get(model, DEFAULT_PRICING)
     return (prompt_tokens * pricing["input"] + completion_tokens * pricing["output"]) / 1_000_000
 
 
-def run_evaluation(rag: MiniRAG, judge_model: str | None = None) -> dict:
-    golden = json.loads(GOLDEN_SET_PATH.read_text(encoding="utf-8"))["questions"]
+def run_evaluation(
+    rag: MiniRAG,
+    judge_model: str | None = None,
+    golden_set_path: Path | None = None,
+) -> dict:
+    golden_set_path = golden_set_path or GOLDEN_SET_PATH
+    golden = json.loads(golden_set_path.read_text(encoding="utf-8"))["questions"]
     judge_model = judge_model or rag.chat_model
     details = []
 
@@ -92,12 +108,12 @@ def run_evaluation(rag: MiniRAG, judge_model: str | None = None) -> dict:
         question = entry["question"]
         print(f"\n=== {entry['id']} : {question}")
 
-        hits = rag.retrieve(question, top_k=TOP_K_RETRIEVAL)
-        ranking = _doc_ranking(hits)
+        hits = rag.retrieve(question, top_k=max(TOP_K_RETRIEVAL, TOP_K_ANSWER))
+        ranking = _doc_ranking(hits[:TOP_K_RETRIEVAL])
         relevant_doc = entry["relevant_doc"]
         rank = ranking.index(relevant_doc) + 1 if relevant_doc in ranking else None
 
-        result = rag.answer(question, top_k=TOP_K_ANSWER)
+        result = rag.answer(question, top_k=TOP_K_ANSWER, hits=hits)
         print(f"Réponse : {result['answer']}")
 
         reference = entry["reference_answer"] or "HORS_PERIMETRE"
@@ -171,8 +187,7 @@ def _aggregate(details: list[dict], rag: MiniRAG, judge_model: str) -> dict:
         hits = sum(1 for d in in_scope if d["relevant_doc_rank"] is not None and d["relevant_doc_rank"] <= k)
         return round(hits / len(in_scope), 3) if in_scope else 0.0
 
-    rr = [1 / d["relevant_doc_rank"] for d in in_scope if d["relevant_doc_rank"] is not None]
-    mrr = round(sum(rr) / len(in_scope), 3) if in_scope else 0.0
+    mrr = _mrr_at(in_scope, TOP_K_RETRIEVAL)
 
     def scores(items: list[dict], key: str) -> list[float]:
         return [d["judge"][key] for d in items if d["judge"][key] is not None]
@@ -232,16 +247,17 @@ def _aggregate(details: list[dict], rag: MiniRAG, judge_model: str) -> dict:
     }
 
 
-def write_reports(result: dict) -> None:
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    (RESULTS_DIR / "metrics.json").write_text(
+def write_reports(result: dict, results_dir: Path | None = None) -> None:
+    results_dir = results_dir or RESULTS_DIR
+    results_dir.mkdir(parents=True, exist_ok=True)
+    (results_dir / "metrics.json").write_text(
         json.dumps({"config": result["config"], "metrics": result["metrics"]}, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    (RESULTS_DIR / "eval_details.json").write_text(
+    (results_dir / "eval_details.json").write_text(
         json.dumps(result["details"], ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    (RESULTS_DIR / "quality_report.md").write_text(_render_markdown(result), encoding="utf-8")
+    (results_dir / "quality_report.md").write_text(_render_markdown(result), encoding="utf-8")
 
 
 def _render_markdown(result: dict) -> str:

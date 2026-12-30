@@ -30,7 +30,7 @@ CACHE_DIR = ROOT / "results" / "cache"
 CHUNK_SIZE = 700
 CHUNK_OVERLAP = 120
 
-SYSTEM_PROMPT = """Tu es l'assistant documentaire de Novaria, une entreprise fictive utilisée pour une démonstration.
+SYSTEM_PROMPT = """Tu es un assistant documentaire.
 Règles strictes :
 - Réponds UNIQUEMENT à partir des extraits de documents fournis dans le message utilisateur.
 - Si l'information ne figure pas dans les extraits, dis clairement que tu ne la trouves pas dans les documents, sans rien inventer.
@@ -133,6 +133,8 @@ class MiniRAG:
         np.save(vectors_path, self.vectors)
 
     def retrieve(self, question: str, top_k: int = 4) -> list[tuple[Chunk, float]]:
+        if top_k < 1:
+            raise ValueError("top_k doit être supérieur ou égal à 1.")
         if self.vectors is None or not self.chunks:
             raise RuntimeError("Index non construit : appelez build_index() d'abord.")
         query = self.embed([question])[0]
@@ -141,8 +143,16 @@ class MiniRAG:
         best = np.argsort(-scores)[:top_k]
         return [(self.chunks[i], float(scores[i])) for i in best]
 
-    def answer(self, question: str, top_k: int = 4, max_tokens: int = 400) -> dict:
-        hits = self.retrieve(question, top_k=top_k)
+    def answer(
+        self,
+        question: str,
+        top_k: int = 4,
+        max_tokens: int = 400,
+        hits: list[tuple[Chunk, float]] | None = None,
+    ) -> dict:
+        if top_k < 1:
+            raise ValueError("top_k doit être supérieur ou égal à 1.")
+        hits = self.retrieve(question, top_k=top_k) if hits is None else hits[:top_k]
         context = "\n\n".join(
             f"[{chunk.doc} — extrait {chunk.chunk_id + 1}]\n{chunk.text}" for chunk, _ in hits
         )

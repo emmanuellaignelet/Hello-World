@@ -14,8 +14,9 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
-from rag import MiniRAG
+from rag import DATA_DIR, MiniRAG
 
 
 def main() -> None:
@@ -28,17 +29,23 @@ def main() -> None:
     sub.add_parser("chat", help="Boucle interactive de questions-réponses")
     evaluation = sub.add_parser("eval", help="Lance l'évaluation qualité et écrit les rapports")
     evaluation.add_argument("--judge-model", default=None, help="Modèle utilisé comme juge (défaut : modèle de chat)")
+    evaluation.add_argument("--golden-set", type=Path, default=None, help="Jeu de questions/références JSON personnalisé")
+    evaluation.add_argument("--results-dir", type=Path, default=None, help="Répertoire de sortie des rapports")
+    for name in ("index", "ask", "chat", "eval"):
+        sub.choices[name].add_argument(
+            "--data-dir", type=Path, default=DATA_DIR, help="Dossier contenant les documents Markdown"
+        )
     for name in ("ask", "chat", "eval"):
         sub.choices[name].add_argument("--no-cache", action="store_true", help="Ré-indexe les documents")
     args = parser.parse_args()
 
     rag = MiniRAG()
     if args.command == "index":
-        rag.build_index(use_cache=False)
+        rag.build_index(data_dir=args.data_dir, use_cache=False)
         print(f"Index construit : {len(rag.chunks)} extraits.")
         return
 
-    rag.build_index(use_cache=not args.no_cache)
+    rag.build_index(data_dir=args.data_dir, use_cache=not args.no_cache)
     print(f"Index prêt : {len(rag.chunks)} extraits (modèle : {rag.chat_model}).")
 
     if args.command == "ask":
@@ -57,11 +64,14 @@ def main() -> None:
     elif args.command == "eval":
         import evaluate
 
-        result = evaluate.run_evaluation(rag, judge_model=args.judge_model)
-        evaluate.write_reports(result)
+        result = evaluate.run_evaluation(
+            rag, judge_model=args.judge_model, golden_set_path=args.golden_set
+        )
+        results_dir = args.results_dir or evaluate.RESULTS_DIR
+        evaluate.write_reports(result, results_dir=results_dir)
         print("\n--- Synthèse ---")
         print(json.dumps(result["metrics"], ensure_ascii=False, indent=2))
-        print("\nRapports écrits dans results/ (quality_report.md, metrics.json, eval_details.json).")
+        print(f"\nRapports écrits dans {results_dir} (quality_report.md, metrics.json, eval_details.json).")
 
 
 def _ask(rag: MiniRAG, question: str, top_k: int = 4) -> None:
