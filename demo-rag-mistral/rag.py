@@ -1,10 +1,10 @@
 """Mini pipeline RAG (Retrieval-Augmented Generation) avec l'API Mistral.
 
-Étapes : découpage de documents Markdown en extraits -> embeddings
-(mistral-embed) -> recherche par similarité cosinus -> génération d'une
-réponse ancrée sur les extraits (modèle de chat Mistral).
+Étapes : extraction de documents Markdown ou Word -> découpage en extraits ->
+embeddings (mistral-embed) -> recherche par similarité cosinus -> génération
+d'une réponse ancrée sur les extraits (modèle de chat Mistral).
 
-Aucune donnée client : les documents fournis sont fictifs.
+Le corpus de démonstration fourni est fictif.
 """
 
 from __future__ import annotations
@@ -13,8 +13,10 @@ import hashlib
 import json
 import os
 import time
+import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from zipfile import BadZipFile, ZipFile
 
 import numpy as np
 
@@ -30,7 +32,7 @@ CACHE_DIR = ROOT / "results" / "cache"
 CHUNK_SIZE = 700
 CHUNK_OVERLAP = 120
 
-SYSTEM_PROMPT = """Tu es l'assistant documentaire de Novaria, une entreprise fictive utilisée pour une démonstration.
+SYSTEM_PROMPT = """Tu es un assistant documentaire.
 Règles strictes :
 - Réponds UNIQUEMENT à partir des extraits de documents fournis dans le message utilisateur.
 - Si l'information ne figure pas dans les extraits, dis clairement que tu ne la trouves pas dans les documents, sans rien inventer.
@@ -43,6 +45,37 @@ class Chunk:
     doc: str
     chunk_id: int
     text: str
+
+
+def _document_files(data_dir: Path) -> list[Path]:
+    return sorted(
+        file
+        for file in Path(data_dir).iterdir()
+        if file.is_file() and file.suffix.lower() in {".md", ".docx"}
+    )
+
+
+def _read_docx(file: Path) -> str:
+    namespace = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    try:
+        with ZipFile(file) as archive:
+            root = ET.fromstring(archive.read("word/document.xml"))
+    except (BadZipFile, KeyError, ET.ParseError) as error:
+        raise ValueError(f"Document Word invalide : {file}") from error
+    paragraphs = [
+        "".join(node.text or "" for node in paragraph.findall(".//w:t", namespace)).strip()
+        for paragraph in root.findall(".//w:p", namespace)
+    ]
+    text = "\n\n".join(paragraph for paragraph in paragraphs if paragraph)
+    if not text:
+        raise ValueError(f"Aucun texte extractible dans {file}")
+    return text
+
+
+def _read_document(file: Path) -> str:
+    if file.suffix.lower() == ".docx":
+        return _read_docx(file)
+    return file.read_text(encoding="utf-8")
 
 
 def chunk_text(text: str, doc: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> list[Chunk]:
@@ -78,13 +111,13 @@ class MiniRAG:
         self.embed_tokens = 0
 
     def load_documents(self, data_dir: Path = DATA_DIR) -> int:
-        files = sorted(Path(data_dir).glob("*.md"))
+        files = _document_files(data_dir)
         if not files:
-            raise FileNotFoundError(f"Aucun document .md dans {data_dir}")
+            raise FileNotFoundError(f"Aucun document .md ou .docx dans {data_dir}")
         self.chunks = [
             chunk
             for file in files
-            for chunk in chunk_text(file.read_text(encoding="utf-8"), file.name)
+            for chunk in chunk_text(_read_document(file), file.name)
         ]
         return len(files)
 
@@ -103,9 +136,9 @@ class MiniRAG:
 
     def _fingerprint(self, data_dir: Path) -> str:
         digest = hashlib.sha256()
-        for file in sorted(Path(data_dir).glob("*.md")):
+        for file in _document_files(data_dir):
             digest.update(file.name.encode())
-            digest.update(file.read_text(encoding="utf-8").encode())
+            digest.update(_read_document(file).encode())
         digest.update(f"{CHUNK_SIZE}-{CHUNK_OVERLAP}-{self.embed_model}".encode())
         return digest.hexdigest()
 
@@ -133,6 +166,8 @@ class MiniRAG:
         np.save(vectors_path, self.vectors)
 
     def retrieve(self, question: str, top_k: int = 4) -> list[tuple[Chunk, float]]:
+        if top_k < 1:
+            raise ValueError("top_k doit être supérieur ou égal à 1.")
         if self.vectors is None or not self.chunks:
             raise RuntimeError("Index non construit : appelez build_index() d'abord.")
         query = self.embed([question])[0]
@@ -141,8 +176,16 @@ class MiniRAG:
         best = np.argsort(-scores)[:top_k]
         return [(self.chunks[i], float(scores[i])) for i in best]
 
-    def answer(self, question: str, top_k: int = 4, max_tokens: int = 400) -> dict:
-        hits = self.retrieve(question, top_k=top_k)
+    def answer(
+        self,
+        question: str,
+        top_k: int = 4,
+        max_tokens: int = 400,
+        hits: list[tuple[Chunk, float]] | None = None,
+    ) -> dict:
+        if top_k < 1:
+            raise ValueError("top_k doit être supérieur ou égal à 1.")
+        hits = self.retrieve(question, top_k=top_k) if hits is None else hits[:top_k]
         context = "\n\n".join(
             f"[{chunk.doc} — extrait {chunk.chunk_id + 1}]\n{chunk.text}" for chunk, _ in hits
         )

@@ -1,6 +1,6 @@
 # Rapport de qualité — mini-RAG Mistral (données fictives)
 
-Généré le 2026-12-29T10:06:22+00:00 — aucune donnée client : corpus et questions entièrement fictifs.
+Généré le 2026-12-30T23:05:44+00:00 — aucune donnée client : corpus et questions entièrement fictifs.
 
 ## Configuration
 
@@ -24,7 +24,7 @@ Recall@k : part des questions (hors périmètre exclu) dont le document pertinen
 | Métrique | Valeur |
 | --- | --- |
 | Faithfulness moyenne (ancrage dans les extraits) | 5.0 |
-| Correctness moyenne (conformité à la référence) | 4.9 |
+| Correctness moyenne (conformité à la référence) | 5.0 |
 | Part de réponses avec faithfulness ≥ 4 | 100% |
 | Part de réponses avec correctness ≥ 4 | 100% |
 
@@ -36,29 +36,29 @@ Recall@k : part des questions (hors périmètre exclu) dont le document pertinen
 
 | Métrique | Valeur |
 | --- | --- |
-| Latence moyenne d'une réponse | 2.457 s |
-| Latence p95 | 4.863 s |
-| Tokens (réponses + juge + embeddings) | 10062 + 12611 + 652 |
-| Coût total estimé de cette évaluation | 0.00257 USD |
+| Latence moyenne d'une réponse | 1.629 s |
+| Latence p95 | 3.232 s |
+| Tokens (réponses + juge + embeddings) | 9914 + 12614 + 326 |
+| Coût total estimé de cette évaluation | 0.00252 USD |
 
-Détail : réponses 0.00113 USD, juge 0.00137 USD, embeddings 7e-05 USD. Tarifs indicatifs configurés dans PRICING_PER_1M, à vérifier sur https://mistral.ai/pricing.
+Détail : réponses 0.00112 USD, juge 0.00137 USD, embeddings 3e-05 USD. Tarifs indicatifs configurés dans PRICING_PER_1M, à vérifier sur https://mistral.ai/pricing.
 
 ## 5. Détail par question
 
 | ID | Document pertinent | Rang retrieval | Faithfulness | Correctness | Latence (s) |
 | --- | --- | --- | --- | --- | --- |
-| Q01 | politique_teletravail.md | 1 | 5 | 5 | 2.348 |
-| Q02 | politique_teletravail.md | 1 | 5 | 5 | 1.762 |
-| Q03 | guide_onboarding.md | 1 | 5 | 5 | 1.856 |
-| Q04 | guide_onboarding.md | 1 | 5 | 5 | 4.863 |
-| Q05 | politique_conges.md | 1 | 5 | 5 | 3.251 |
-| Q06 | politique_conges.md | 1 | 5 | 5 | 0.726 |
-| Q07 | note_de_frais.md | 1 | 5 | 4 | 1.822 |
-| Q08 | note_de_frais.md | 1 | 5 | 5 | 4.396 |
-| Q09 | securite_it.md | 1 | 5 | 5 | 1.087 |
-| Q10 | produit_faq.md | 1 | 5 | 5 | 1.384 |
-| Q11 | hors périmètre | — | 5 | 5 | 5.109 |
-| Q12 | hors périmètre | — | 5 | 5 | 0.88 |
+| Q01 | politique_teletravail.md | 1 | 5 | 5 | 0.868 |
+| Q02 | politique_teletravail.md | 1 | 5 | 5 | 3.232 |
+| Q03 | guide_onboarding.md | 1 | 5 | 5 | 1.684 |
+| Q04 | guide_onboarding.md | 1 | 5 | 5 | 1.299 |
+| Q05 | politique_conges.md | 1 | 5 | 5 | 1.464 |
+| Q06 | politique_conges.md | 1 | 5 | 5 | 1.696 |
+| Q07 | note_de_frais.md | 1 | 5 | 5 | 3.372 |
+| Q08 | note_de_frais.md | 1 | 5 | 5 | 0.825 |
+| Q09 | securite_it.md | 1 | 5 | 5 | 2.019 |
+| Q10 | produit_faq.md | 1 | 5 | 5 | 0.889 |
+| Q11 | hors périmètre | — | 5 | 5 | 0.966 |
+| Q12 | hors périmètre | — | 5 | 5 | 1.239 |
 
 Les réponses complètes, les extraits retrievés et les justifications du juge sont dans `eval_details.json`.
 
