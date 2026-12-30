@@ -1,10 +1,47 @@
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
+from zipfile import ZipFile
 
 import numpy as np
 
 from rag import Chunk, MiniRAG
+
+
+class DocumentTests(unittest.TestCase):
+    def test_loads_markdown_and_word_documents(self) -> None:
+        with tempfile.TemporaryDirectory(dir=".") as temporary_directory:
+            root = Path(temporary_directory)
+            (root / "notes.md").write_text("Note Markdown", encoding="utf-8")
+            document_xml = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:p><w:r><w:t>Premier paragraphe</w:t></w:r></w:p>
+    <w:p><w:r><w:t>Deuxième paragraphe</w:t></w:r></w:p>
+  </w:body>
+</w:document>"""
+            with ZipFile(root / "cv.docx", "w") as archive:
+                archive.writestr("word/document.xml", document_xml)
+            rag = MiniRAG.__new__(MiniRAG)
+
+            file_count = rag.load_documents(root)
+
+            self.assertEqual(file_count, 2)
+            self.assertEqual({chunk.doc for chunk in rag.chunks}, {"cv.docx", "notes.md"})
+            word_text = next(chunk.text for chunk in rag.chunks if chunk.doc == "cv.docx")
+            self.assertIn("Premier paragraphe", word_text)
+            self.assertIn("Deuxième paragraphe", word_text)
+
+    def test_rejects_invalid_word_document(self) -> None:
+        with tempfile.TemporaryDirectory(dir=".") as temporary_directory:
+            root = Path(temporary_directory)
+            (root / "invalid.docx").write_bytes("not a Word file".encode())
+            rag = MiniRAG.__new__(MiniRAG)
+
+            with self.assertRaisesRegex(ValueError, "Word invalide"):
+                rag.load_documents(root)
 
 
 class RetrieveTests(unittest.TestCase):

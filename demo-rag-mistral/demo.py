@@ -33,7 +33,7 @@ def main() -> None:
     evaluation.add_argument("--results-dir", type=Path, default=None, help="Répertoire de sortie des rapports")
     for name in ("index", "ask", "chat", "eval"):
         sub.choices[name].add_argument(
-            "--data-dir", type=Path, default=DATA_DIR, help="Dossier contenant les documents Markdown"
+            "--data-dir", type=Path, default=DATA_DIR, help="Dossier contenant les documents Markdown ou Word"
         )
     for name in ("ask", "chat", "eval"):
         sub.choices[name].add_argument("--no-cache", action="store_true", help="Ré-indexe les documents")
@@ -51,7 +51,7 @@ def main() -> None:
     if args.command == "ask":
         _ask(rag, args.question, args.top_k)
     elif args.command == "chat":
-        print("Posez vos questions sur les documents Novaria (fictifs). 'quit' pour sortir.")
+        print("Posez vos questions sur les documents. 'quit' pour sortir.")
         while True:
             try:
                 question = input("\n> ").strip()

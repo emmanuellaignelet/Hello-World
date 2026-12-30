@@ -13,7 +13,7 @@ ancrées sur les sources, et **mesure de la qualité** (retrieval, génération,
 ```
 data/documents/*.md      6 documents fictifs (télétravail, onboarding, congés, frais, sécurité, FAQ produit)
 data/golden_set.json     12 questions avec réponse de référence + document pertinent (2 questions hors périmètre)
-rag.py                   découpage en extraits, embeddings mistral-embed, index cosinus (numpy), génération ancrée
+rag.py                   extraction Markdown/Word, découpage, embeddings mistral-embed, index cosinus, génération ancrée
 evaluate.py              métriques Recall@k / MRR, juge LLM (faithfulness, correctness), latence, tokens, coût
 demo.py                  CLI : index | ask | chat | eval, avec corpus et sorties configurables
 tests/                   tests hors ligne du retrieval, de la génération et de l'évaluation
@@ -51,9 +51,10 @@ changent) ; `--no-cache` force une ré-indexation.
 
 ## Utiliser un autre corpus
 
-Toutes les commandes acceptent `--data-dir` pour indexer un dossier de documents Markdown.
-Le prompt est générique et demande toujours des réponses ancrées dans les extraits, avec citations
-et abstention si l'information est absente.
+Toutes les commandes acceptent `--data-dir` pour indexer un dossier de documents Markdown (`.md`)
+ou Word (`.docx`). Le prompt est générique et demande toujours des réponses ancrées dans les
+extraits, avec citations et abstention si l'information est absente. L'extraction Word est locale,
+mais le contenu des extraits est ensuite envoyé à l'API Mistral pour les embeddings et la génération.
 
 ```bash
 python demo.py index --data-dir /chemin/vers/documents
@@ -77,8 +78,8 @@ python demo.py eval \
 python -m unittest discover -s tests -v
 ```
 
-Les tests ne nécessitent pas de clé API et couvrent notamment le MRR@k, la réutilisation des
-résultats de retrieval et les chemins personnalisés d'évaluation.
+Les tests ne nécessitent pas de clé API et couvrent notamment l'extraction Markdown/Word, le MRR@k,
+la réutilisation des résultats de retrieval et les chemins personnalisés d'évaluation.
 
 ## Mesures de qualité produites par `python demo.py eval`
 
