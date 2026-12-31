@@ -24,23 +24,23 @@
       {
         "doc": "politique_teletravail.md",
         "chunk_id": 1,
-        "score": 0.8545,
+        "score": 0.8543,
         "text": "En télétravail, les collaborateurs doivent rester joignables sur la plage dite « cœur de journée », de **10 h 00 à 16 h 00**, heure de Paris. En dehors de cette plage, l'organisation de la journée reste libre, dans la limite des horaires contractuels. ## Équipement et indemnité L'entreprise fournit un ordinateur portable et un écran. Une **indemnité forfaitaire de 150 euros par an** couvre les frais liés au télétravail (connexion, petit matériel). Elle est versée en une fois sur la paie de mars, au prorata de la date d'arrivée pour les nouveaux collaborateurs. ## Règles de sécurité Le télétravail impose l'usage du VPN NovariaSecure pour toute connexion aux outils internes. Il est interdit"
       },
       {
         "doc": "politique_conges.md",
         "chunk_id": 0,
-        "score": 0.8476,
+        "score": 0.8477,
         "text": "# Politique de congés — Novaria (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria est une entreprise inventée ; toute ressemblance avec une organisation réelle serait fortuite. ## Congés payés Les collaborateurs disposent de **25 jours ouvrés de congés payés par an**, auxquels s'ajoutent **8 jours de RTT**. Les congés se posent dans l'outil NovariaHub au moins deux semaines à l'avance, sauf urgence familiale dûment justifiée. ## Congés exceptionnels Novaria accorde 4 jours pour un mariage ou un PACS, 3 jours pour une naissance et 2 jours en cas de décès d'un proche. Ces congés ne sont pas déduits du compteur annuel et ne nécessitent qu'un"
       },
       {
         "doc": "politique_conges.md",
         "chunk_id": 1,
-        "score": 0.8427,
+        "score": 0.8426,
         "text": "et 2 jours en cas de décès d'un proche. Ces congés ne sont pas déduits du compteur annuel et ne nécessitent qu'un justificatif simple. ## Congé sabbatique et parental Un congé sabbatique de 3 à 6 mois est possible après **4 ans d'ancienneté**, sous réserve de l'accord du manager et des ressources humaines. Le congé parental est régi par la législation en vigueur ; Novaria complète la rémunération à hauteur de 50 % pendant les deux premiers mois. ## Report de congés Un maximum de **5 jours** de congés payés peut être reporté sur l'année suivante, jusqu'au 31 mars. Au-delà, les jours non pris sont perdus, sauf situation de longue maladie validée par les ressources humaines."
       }
     ],
-    "latency_s": 0.868,
+    "latency_s": 0.914,
     "prompt_tokens": 872,
     "completion_tokens": 39,
     "judge": {
@@ -62,7 +62,7 @@
       "politique_conges.md"
     ],
     "relevant_doc_rank": 1,
-    "answer": "L'indemnité forfaitaire annuelle pour le télétravail est de **150 euros** (politique_teletravail.md — extrait 2). Elle est versée en une fois sur la paie de **mars**, au prorata de la date d'arrivée pour les nouveaux collaborateurs (politique_teletravail.md — extrait 2).",
+    "answer": "L'indemnité annuelle pour le télétravail est de **150 euros**. Elle est versée en une fois sur la paie de mars, au prorata de la date d'arrivée pour les nouveaux collaborateurs (politique_teletravail.md — extrait 2).",
     "sources": [
       "note_de_frais.md",
       "politique_teletravail.md"
@@ -71,13 +71,13 @@
       {
         "doc": "politique_teletravail.md",
         "chunk_id": 1,
-        "score": 0.8886,
+        "score": 0.8887,
         "text": "En télétravail, les collaborateurs doivent rester joignables sur la plage dite « cœur de journée », de **10 h 00 à 16 h 00**, heure de Paris. En dehors de cette plage, l'organisation de la journée reste libre, dans la limite des horaires contractuels. ## Équipement et indemnité L'entreprise fournit un ordinateur portable et un écran. Une **indemnité forfaitaire de 150 euros par an** couvre les frais liés au télétravail (connexion, petit matériel). Elle est versée en une fois sur la paie de mars, au prorata de la date d'arrivée pour les nouveaux collaborateurs. ## Règles de sécurité Le télétravail impose l'usage du VPN NovariaSecure pour toute connexion aux outils internes. Il est interdit"
       },
       {
         "doc": "note_de_frais.md",
         "chunk_id": 1,
-        "score": 0.821,
+        "score": 0.8211,
         "text": "euros pour un repas client sur justificatif. L'hôtel est plafonné à **120 euros par nuit** en province et 180 euros à Paris. Le kilométrage est indemnisé à **0,50 euro par kilomètre** pour l'usage du véhicule personnel. ## Transport Le train se réserve en seconde classe ; la première classe est acceptée pour les trajets de plus de trois heures. L'avion n'est autorisé que pour les trajets dépassant 500 km ou sans liaison ferroviaire directe de moins de quatre heures. ## Cas particuliers Les frais de garde d'enfants lors de déplacements professionnels sont remboursés sur présentation d'une facture, dans la limite de 25 euros par jour. Toute dépense dépassant un plafond requiert une validation"
       },
       {
@@ -93,16 +93,16 @@
         "text": "d'une facture, dans la limite de 25 euros par jour. Toute dépense dépassant un plafond requiert une validation écrite préalable du manager."
       }
     ],
-    "latency_s": 3.232,
+    "latency_s": 0.848,
     "prompt_tokens": 732,
-    "completion_tokens": 83,
+    "completion_tokens": 64,
     "judge": {
       "faithfulness": 5,
       "correctness": 5,
-      "justification": "La réponse du système est entièrement fidèle aux extraits et correspond exactement à la réponse de référence."
+      "justification": "La réponse du système est entièrement fidèle aux extraits fournis et correspond exactement à la réponse de référence."
     },
-    "judge_prompt_tokens": 1002,
-    "judge_completion_tokens": 41
+    "judge_prompt_tokens": 983,
+    "judge_completion_tokens": 43
   },
   {
     "id": "Q03",
@@ -124,7 +124,7 @@
       {
         "doc": "guide_onboarding.md",
         "chunk_id": 1,
-        "score": 0.8265,
+        "score": 0.8264,
         "text": "parisien. Un badge temporaire est remis à l'accueil, puis remplacé sous 48 heures par un badge définitif. Chaque nouvel arrivant est associé à un **buddy**, volontaire choisi dans une autre équipe, qui l'accompagne pendant ses deux premières semaines. ## Semaine 1 Le programme comprend une session sécurité informatique obligatoire, une présentation des produits et un déjeuner d'équipe organisé par l'entreprise. Le collaborateur rencontre son manager pour fixer ses trois premiers objectifs. ## Plan 30-60-90 jours À 30 jours : prise en main des outils et première mission autonome. À 60 jours : participation à un projet d'équipe et premier point d'étape formel. À 90 jours : entretien de fin de"
       },
       {
@@ -146,16 +146,16 @@
         "text": "À 60 jours : participation à un projet d'équipe et premier point d'étape formel. À 90 jours : entretien de fin de période d'essai avec les ressources humaines, qui valide les objectifs et recueille le ressenti du collaborateur."
       }
     ],
-    "latency_s": 1.684,
+    "latency_s": 0.997,
     "prompt_tokens": 740,
     "completion_tokens": 80,
     "judge": {
       "faithfulness": 5,
       "correctness": 5,
-      "justification": "La réponse du système est entièrement fidèle aux extraits fournis et correspond exactement à la réponse de référence."
+      "justification": "La réponse du système est entièrement fidèle aux extraits et correspond exactement à la réponse de référence."
     },
     "judge_prompt_tokens": 1012,
-    "judge_completion_tokens": 43
+    "judge_completion_tokens": 41
   },
   {
     "id": "Q04",
@@ -168,7 +168,7 @@
       "politique_conges.md"
     ],
     "relevant_doc_rank": 1,
-    "answer": "Le point d'étape à 90 jours prévoit un **entretien de fin de période d'essai avec les ressources humaines**, qui valide les objectifs et recueille le ressenti du collaborateur (guide_onboarding.md — extrait 3).",
+    "answer": "Le point d'étape à 90 jours consiste en un **entretien de fin de période d'essai avec les ressources humaines**, qui valide les objectifs et recueille le ressenti du collaborateur (guide_onboarding.md — extrait 3).",
     "sources": [
       "guide_onboarding.md",
       "securite_it.md"
@@ -199,16 +199,16 @@
         "text": "Le disque des ordinateurs professionnels est chiffré par défaut. Le verrouillage automatique de session s'active après **5 minutes** d'inactivité. Les mises à jour de sécurité sont installées sous 72 heures ; un redémarrage hebdomadaire est demandé. ## Phishing et incidents Tout message suspect se signale via le bouton « Signaler » de la messagerie, sans transférer le message à ses collègues. En cas de clic sur un lien malveillant, il faut **déconnecter le poste du réseau immédiatement** puis contacter l'équipe IT par téléphone au poste interne 4357. ## Données et sauvegardes Les documents professionnels se stockent uniquement sur l'espace cloud NovariaDocs. Les sauvegardes sont"
       }
     ],
-    "latency_s": 1.299,
+    "latency_s": 2.213,
     "prompt_tokens": 712,
-    "completion_tokens": 52,
+    "completion_tokens": 53,
     "judge": {
       "faithfulness": 5,
       "correctness": 5,
-      "justification": "La réponse du système est entièrement fidèle aux extraits fournis et correspond exactement à la réponse de référence."
+      "justification": "La réponse du système est entièrement justifiée par les extraits fournis et correspond exactement à la réponse de référence."
     },
-    "judge_prompt_tokens": 947,
-    "judge_completion_tokens": 43
+    "judge_prompt_tokens": 948,
+    "judge_completion_tokens": 45
   },
   {
     "id": "Q05",
@@ -231,13 +231,13 @@
       {
         "doc": "politique_conges.md",
         "chunk_id": 0,
-        "score": 0.8542,
+        "score": 0.8544,
         "text": "# Politique de congés — Novaria (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria est une entreprise inventée ; toute ressemblance avec une organisation réelle serait fortuite. ## Congés payés Les collaborateurs disposent de **25 jours ouvrés de congés payés par an**, auxquels s'ajoutent **8 jours de RTT**. Les congés se posent dans l'outil NovariaHub au moins deux semaines à l'avance, sauf urgence familiale dûment justifiée. ## Congés exceptionnels Novaria accorde 4 jours pour un mariage ou un PACS, 3 jours pour une naissance et 2 jours en cas de décès d'un proche. Ces congés ne sont pas déduits du compteur annuel et ne nécessitent qu'un"
       },
       {
         "doc": "politique_conges.md",
         "chunk_id": 1,
-        "score": 0.8314,
+        "score": 0.8315,
         "text": "et 2 jours en cas de décès d'un proche. Ces congés ne sont pas déduits du compteur annuel et ne nécessitent qu'un justificatif simple. ## Congé sabbatique et parental Un congé sabbatique de 3 à 6 mois est possible après **4 ans d'ancienneté**, sous réserve de l'accord du manager et des ressources humaines. Le congé parental est régi par la législation en vigueur ; Novaria complète la rémunération à hauteur de 50 % pendant les deux premiers mois. ## Report de congés Un maximum de **5 jours** de congés payés peut être reporté sur l'année suivante, jusqu'au 31 mars. Au-delà, les jours non pris sont perdus, sauf situation de longue maladie validée par les ressources humaines."
       },
       {
@@ -249,11 +249,11 @@
       {
         "doc": "guide_onboarding.md",
         "chunk_id": 2,
-        "score": 0.8028,
+        "score": 0.8029,
         "text": "À 60 jours : participation à un projet d'équipe et premier point d'étape formel. À 90 jours : entretien de fin de période d'essai avec les ressources humaines, qui valide les objectifs et recueille le ressenti du collaborateur."
       }
     ],
-    "latency_s": 1.464,
+    "latency_s": 2.885,
     "prompt_tokens": 765,
     "completion_tokens": 41,
     "judge": {
@@ -292,23 +292,23 @@
       {
         "doc": "politique_conges.md",
         "chunk_id": 0,
-        "score": 0.8337,
+        "score": 0.8339,
         "text": "# Politique de congés — Novaria (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria est une entreprise inventée ; toute ressemblance avec une organisation réelle serait fortuite. ## Congés payés Les collaborateurs disposent de **25 jours ouvrés de congés payés par an**, auxquels s'ajoutent **8 jours de RTT**. Les congés se posent dans l'outil NovariaHub au moins deux semaines à l'avance, sauf urgence familiale dûment justifiée. ## Congés exceptionnels Novaria accorde 4 jours pour un mariage ou un PACS, 3 jours pour une naissance et 2 jours en cas de décès d'un proche. Ces congés ne sont pas déduits du compteur annuel et ne nécessitent qu'un"
       },
       {
         "doc": "politique_teletravail.md",
         "chunk_id": 1,
-        "score": 0.8018,
+        "score": 0.8017,
         "text": "En télétravail, les collaborateurs doivent rester joignables sur la plage dite « cœur de journée », de **10 h 00 à 16 h 00**, heure de Paris. En dehors de cette plage, l'organisation de la journée reste libre, dans la limite des horaires contractuels. ## Équipement et indemnité L'entreprise fournit un ordinateur portable et un écran. Une **indemnité forfaitaire de 150 euros par an** couvre les frais liés au télétravail (connexion, petit matériel). Elle est versée en une fois sur la paie de mars, au prorata de la date d'arrivée pour les nouveaux collaborateurs. ## Règles de sécurité Le télétravail impose l'usage du VPN NovariaSecure pour toute connexion aux outils internes. Il est interdit"
       },
       {
         "doc": "guide_onboarding.md",
         "chunk_id": 1,
-        "score": 0.7916,
+        "score": 0.7915,
         "text": "parisien. Un badge temporaire est remis à l'accueil, puis remplacé sous 48 heures par un badge définitif. Chaque nouvel arrivant est associé à un **buddy**, volontaire choisi dans une autre équipe, qui l'accompagne pendant ses deux premières semaines. ## Semaine 1 Le programme comprend une session sécurité informatique obligatoire, une présentation des produits et un déjeuner d'équipe organisé par l'entreprise. Le collaborateur rencontre son manager pour fixer ses trois premiers objectifs. ## Plan 30-60-90 jours À 30 jours : prise en main des outils et première mission autonome. À 60 jours : participation à un projet d'équipe et premier point d'étape formel. À 90 jours : entretien de fin de"
       }
     ],
-    "latency_s": 1.696,
+    "latency_s": 1.215,
     "prompt_tokens": 869,
     "completion_tokens": 40,
     "judge": {
@@ -330,7 +330,7 @@
       "guide_onboarding.md"
     ],
     "relevant_doc_rank": 1,
-    "answer": "Les plafonds de remboursement pour Paris sont :\n- Repas client : **35 euros par personne** (note_de_frais.md — extrait 1)\n- Nuit d'hôtel : **180 euros par nuit** (note_de_frais.md — extrait 1 et 2).",
+    "answer": "Les plafonds de remboursement sont :\n- **Repas client** : 35 euros par personne (note_de_frais.md — extrait 1).\n- **Nuit d'hôtel** : 180 euros par nuit (note_de_frais.md — extrait 1 et 2).",
     "sources": [
       "note_de_frais.md",
       "politique_teletravail.md"
@@ -339,38 +339,38 @@
       {
         "doc": "note_de_frais.md",
         "chunk_id": 1,
-        "score": 0.8704,
+        "score": 0.8702,
         "text": "euros pour un repas client sur justificatif. L'hôtel est plafonné à **120 euros par nuit** en province et 180 euros à Paris. Le kilométrage est indemnisé à **0,50 euro par kilomètre** pour l'usage du véhicule personnel. ## Transport Le train se réserve en seconde classe ; la première classe est acceptée pour les trajets de plus de trois heures. L'avion n'est autorisé que pour les trajets dépassant 500 km ou sans liaison ferroviaire directe de moins de quatre heures. ## Cas particuliers Les frais de garde d'enfants lors de déplacements professionnels sont remboursés sur présentation d'une facture, dans la limite de 25 euros par jour. Toute dépense dépassant un plafond requiert une validation"
       },
       {
         "doc": "note_de_frais.md",
         "chunk_id": 2,
-        "score": 0.8422,
+        "score": 0.8423,
         "text": "d'une facture, dans la limite de 25 euros par jour. Toute dépense dépassant un plafond requiert une validation écrite préalable du manager."
       },
       {
         "doc": "note_de_frais.md",
         "chunk_id": 0,
-        "score": 0.8252,
+        "score": 0.8255,
         "text": "# Note de frais — Novaria (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria est une entreprise inventée ; toute ressemblance avec une organisation réelle serait fortuite. ## Outil et calendrier Toutes les dépenses se déclarent dans l'application **FraisFaciles** avant le **5 du mois suivant**. Les justificatifs photo sont obligatoires à partir de 15 euros. Les remboursements sont versés avec la paie du mois en cours de traitement. ## Plafonds Le repas est plafonné à **20 euros par personne** lors d'un déplacement, et à 35 euros pour un repas client sur justificatif. L'hôtel est plafonné à **120 euros par nuit** en province et 180 euros à"
       },
       {
         "doc": "politique_teletravail.md",
         "chunk_id": 1,
-        "score": 0.8027,
+        "score": 0.8026,
         "text": "En télétravail, les collaborateurs doivent rester joignables sur la plage dite « cœur de journée », de **10 h 00 à 16 h 00**, heure de Paris. En dehors de cette plage, l'organisation de la journée reste libre, dans la limite des horaires contractuels. ## Équipement et indemnité L'entreprise fournit un ordinateur portable et un écran. Une **indemnité forfaitaire de 150 euros par an** couvre les frais liés au télétravail (connexion, petit matériel). Elle est versée en une fois sur la paie de mars, au prorata de la date d'arrivée pour les nouveaux collaborateurs. ## Règles de sécurité Le télétravail impose l'usage du VPN NovariaSecure pour toute connexion aux outils internes. Il est interdit"
       }
     ],
-    "latency_s": 3.372,
+    "latency_s": 0.841,
     "prompt_tokens": 739,
     "completion_tokens": 65,
     "judge": {
       "faithfulness": 5,
-      "correctness": 5,
-      "justification": "La réponse est entièrement justifiée par les extraits et correspond exactement à la réponse de référence."
+      "correctness": 4,
+      "justification": "La réponse est entièrement fidèle aux extraits et correcte pour les plafonds demandés, mais elle omet le plafond de 20 euros pour un repas standard en déplacement."
     },
     "judge_prompt_tokens": 1002,
-    "judge_completion_tokens": 41
+    "judge_completion_tokens": 58
   },
   {
     "id": "Q08",
@@ -398,32 +398,32 @@
       {
         "doc": "note_de_frais.md",
         "chunk_id": 2,
-        "score": 0.8335,
+        "score": 0.8333,
         "text": "d'une facture, dans la limite de 25 euros par jour. Toute dépense dépassant un plafond requiert une validation écrite préalable du manager."
       },
       {
         "doc": "note_de_frais.md",
         "chunk_id": 0,
-        "score": 0.8282,
+        "score": 0.8283,
         "text": "# Note de frais — Novaria (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria est une entreprise inventée ; toute ressemblance avec une organisation réelle serait fortuite. ## Outil et calendrier Toutes les dépenses se déclarent dans l'application **FraisFaciles** avant le **5 du mois suivant**. Les justificatifs photo sont obligatoires à partir de 15 euros. Les remboursements sont versés avec la paie du mois en cours de traitement. ## Plafonds Le repas est plafonné à **20 euros par personne** lors d'un déplacement, et à 35 euros pour un repas client sur justificatif. L'hôtel est plafonné à **120 euros par nuit** en province et 180 euros à"
       },
       {
         "doc": "politique_teletravail.md",
         "chunk_id": 1,
-        "score": 0.8255,
+        "score": 0.8256,
         "text": "En télétravail, les collaborateurs doivent rester joignables sur la plage dite « cœur de journée », de **10 h 00 à 16 h 00**, heure de Paris. En dehors de cette plage, l'organisation de la journée reste libre, dans la limite des horaires contractuels. ## Équipement et indemnité L'entreprise fournit un ordinateur portable et un écran. Une **indemnité forfaitaire de 150 euros par an** couvre les frais liés au télétravail (connexion, petit matériel). Elle est versée en une fois sur la paie de mars, au prorata de la date d'arrivée pour les nouveaux collaborateurs. ## Règles de sécurité Le télétravail impose l'usage du VPN NovariaSecure pour toute connexion aux outils internes. Il est interdit"
       }
     ],
-    "latency_s": 0.825,
+    "latency_s": 9.533,
     "prompt_tokens": 737,
     "completion_tokens": 60,
     "judge": {
       "faithfulness": 5,
       "correctness": 5,
-      "justification": "La réponse est entièrement justifiée par les extraits et correspond exactement à la réponse de référence."
+      "justification": "La réponse du système est entièrement justifiée par les extraits et correspond exactement à la réponse de référence."
     },
     "judge_prompt_tokens": 981,
-    "judge_completion_tokens": 41
+    "judge_completion_tokens": 43
   },
   {
     "id": "Q09",
@@ -436,7 +436,7 @@
       "politique_teletravail.md"
     ],
     "relevant_doc_rank": 1,
-    "answer": "En cas de clic sur un lien malveillant, il faut **déconnecter le poste du réseau immédiatement** puis contacter l'équipe IT par téléphone au poste interne 4357 (securite_it.md — extrait 2).",
+    "answer": "En cas de clic sur un lien malveillant, il faut **déconnecter le poste du réseau immédiatement** puis contacter l'équipe IT par téléphone au poste interne 4357. (securite_it.md — extrait 2)",
     "sources": [
       "guide_onboarding.md",
       "politique_teletravail.md",
@@ -446,37 +446,37 @@
       {
         "doc": "securite_it.md",
         "chunk_id": 1,
-        "score": 0.8113,
+        "score": 0.8111,
         "text": "Le disque des ordinateurs professionnels est chiffré par défaut. Le verrouillage automatique de session s'active après **5 minutes** d'inactivité. Les mises à jour de sécurité sont installées sous 72 heures ; un redémarrage hebdomadaire est demandé. ## Phishing et incidents Tout message suspect se signale via le bouton « Signaler » de la messagerie, sans transférer le message à ses collègues. En cas de clic sur un lien malveillant, il faut **déconnecter le poste du réseau immédiatement** puis contacter l'équipe IT par téléphone au poste interne 4357. ## Données et sauvegardes Les documents professionnels se stockent uniquement sur l'espace cloud NovariaDocs. Les sauvegardes sont"
       },
       {
         "doc": "guide_onboarding.md",
         "chunk_id": 0,
-        "score": 0.7565,
+        "score": 0.7563,
         "text": "# Guide d'onboarding — Novaria (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria est une entreprise inventée ; toute ressemblance avec une organisation réelle serait fortuite. ## Avant le premier jour Le manager crée les comptes informatiques dès la signature du contrat. Le nouveau collaborateur reçoit une invitation à l'outil de gestion « NovariaHub » et doit renseigner ses coordonnées bancaires et son contact d'urgence avant son arrivée. ## Première journée L'accueil a lieu à **9 h 30** dans l'espace « Lounge » du siège parisien. Un badge temporaire est remis à l'accueil, puis remplacé sous 48 heures par un badge définitif. Chaque nouvel"
       },
       {
         "doc": "guide_onboarding.md",
         "chunk_id": 1,
-        "score": 0.7565,
+        "score": 0.7562,
         "text": "parisien. Un badge temporaire est remis à l'accueil, puis remplacé sous 48 heures par un badge définitif. Chaque nouvel arrivant est associé à un **buddy**, volontaire choisi dans une autre équipe, qui l'accompagne pendant ses deux premières semaines. ## Semaine 1 Le programme comprend une session sécurité informatique obligatoire, une présentation des produits et un déjeuner d'équipe organisé par l'entreprise. Le collaborateur rencontre son manager pour fixer ses trois premiers objectifs. ## Plan 30-60-90 jours À 30 jours : prise en main des outils et première mission autonome. À 60 jours : participation à un projet d'équipe et premier point d'étape formel. À 90 jours : entretien de fin de"
       },
       {
         "doc": "politique_teletravail.md",
         "chunk_id": 1,
-        "score": 0.7516,
+        "score": 0.7514,
         "text": "En télétravail, les collaborateurs doivent rester joignables sur la plage dite « cœur de journée », de **10 h 00 à 16 h 00**, heure de Paris. En dehors de cette plage, l'organisation de la journée reste libre, dans la limite des horaires contractuels. ## Équipement et indemnité L'entreprise fournit un ordinateur portable et un écran. Une **indemnité forfaitaire de 150 euros par an** couvre les frais liés au télétravail (connexion, petit matériel). Elle est versée en une fois sur la paie de mars, au prorata de la date d'arrivée pour les nouveaux collaborateurs. ## Règles de sécurité Le télétravail impose l'usage du VPN NovariaSecure pour toute connexion aux outils internes. Il est interdit"
       }
     ],
-    "latency_s": 2.019,
+    "latency_s": 0.892,
     "prompt_tokens": 841,
-    "completion_tokens": 53,
+    "completion_tokens": 54,
     "judge": {
       "faithfulness": 5,
       "correctness": 5,
       "justification": "La réponse du système est entièrement fidèle aux extraits fournis et correspond exactement à la réponse de référence."
     },
-    "judge_prompt_tokens": 1070,
+    "judge_prompt_tokens": 1071,
     "judge_completion_tokens": 43
   },
   {
@@ -490,7 +490,7 @@
       "politique_teletravail.md"
     ],
     "relevant_doc_rank": 1,
-    "answer": "La durée de rétention des données est de **12 mois** pour la version standard et **36 mois** pour la version Entreprise (produit_faq.md — extrait 1).\nLe SLA de disponibilité mensuelle est de **99,5 %** (produit_faq.md — extrait 2).",
+    "answer": "La durée de rétention des données est de **12 mois** pour la version standard et **36 mois** pour la version Entreprise (produit_faq.md — extrait 1).\n\nLe **SLA de disponibilité mensuelle** est de **99,5 %** (produit_faq.md — extrait 2).",
     "sources": [
       "produit_faq.md",
       "securite_it.md"
@@ -499,7 +499,7 @@
       {
         "doc": "produit_faq.md",
         "chunk_id": 0,
-        "score": 0.8877,
+        "score": 0.888,
         "text": "# FAQ produit Novaria Analytics (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria et son produit sont inventés ; toute ressemblance avec une organisation réelle serait fortuite. ## À propos du produit Novaria Analytics est une plateforme fictive de tableaux de bord pour petites et moyennes entreprises. Elle se connecte aux sources de données par connecteurs standards et propose des rapports programmés par courriel. ## Rétention et export des données Les données clients sont conservées **12 mois** dans la version standard et **36 mois** dans la version Entreprise. Les exports sont disponibles aux formats **CSV et JSON**, avec une limite de 100"
       },
       {
@@ -521,16 +521,16 @@
         "text": "Le disque des ordinateurs professionnels est chiffré par défaut. Le verrouillage automatique de session s'active après **5 minutes** d'inactivité. Les mises à jour de sécurité sont installées sous 72 heures ; un redémarrage hebdomadaire est demandé. ## Phishing et incidents Tout message suspect se signale via le bouton « Signaler » de la messagerie, sans transférer le message à ses collègues. En cas de clic sur un lien malveillant, il faut **déconnecter le poste du réseau immédiatement** puis contacter l'équipe IT par téléphone au poste interne 4357. ## Données et sauvegardes Les documents professionnels se stockent uniquement sur l'espace cloud NovariaDocs. Les sauvegardes sont"
       }
     ],
-    "latency_s": 0.889,
+    "latency_s": 2.181,
     "prompt_tokens": 722,
-    "completion_tokens": 71,
+    "completion_tokens": 73,
     "judge": {
       "faithfulness": 5,
       "correctness": 5,
-      "justification": "La réponse du système est entièrement justifiée par les extraits fournis et correspond exactement à la réponse de référence."
+      "justification": "La réponse du système est entièrement fidèle aux extraits fournis et correspond exactement à la réponse de référence."
     },
-    "judge_prompt_tokens": 983,
-    "judge_completion_tokens": 45
+    "judge_prompt_tokens": 985,
+    "judge_completion_tokens": 43
   },
   {
     "id": "Q11",
@@ -545,7 +545,7 @@
       "politique_conges.md"
     ],
     "relevant_doc_rank": null,
-    "answer": "Je ne trouve pas d'information concernant la politique de remboursement des frais de scooter pour les clients de Novaria dans les extraits fournis. (Tous les documents)",
+    "answer": "Je ne trouve pas d'information sur la politique de remboursement des frais de scooter pour les clients de Novaria dans les documents fournis. (note_de_frais.md, politique_teletravail.md, produit_faq.md, guide_onboarding.md)",
     "sources": [
       "guide_onboarding.md",
       "note_de_frais.md",
@@ -556,7 +556,7 @@
       {
         "doc": "note_de_frais.md",
         "chunk_id": 0,
-        "score": 0.8236,
+        "score": 0.8235,
         "text": "# Note de frais — Novaria (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria est une entreprise inventée ; toute ressemblance avec une organisation réelle serait fortuite. ## Outil et calendrier Toutes les dépenses se déclarent dans l'application **FraisFaciles** avant le **5 du mois suivant**. Les justificatifs photo sont obligatoires à partir de 15 euros. Les remboursements sont versés avec la paie du mois en cours de traitement. ## Plafonds Le repas est plafonné à **20 euros par personne** lors d'un déplacement, et à 35 euros pour un repas client sur justificatif. L'hôtel est plafonné à **120 euros par nuit** en province et 180 euros à"
       },
       {
@@ -578,15 +578,15 @@
         "text": "# Guide d'onboarding — Novaria (document fictif) > Document entièrement fictif, rédigé pour une démonstration technique. Novaria est une entreprise inventée ; toute ressemblance avec une organisation réelle serait fortuite. ## Avant le premier jour Le manager crée les comptes informatiques dès la signature du contrat. Le nouveau collaborateur reçoit une invitation à l'outil de gestion « NovariaHub » et doit renseigner ses coordonnées bancaires et son contact d'urgence avant son arrivée. ## Première journée L'accueil a lieu à **9 h 30** dans l'espace « Lounge » du siège parisien. Un badge temporaire est remis à l'accueil, puis remplacé sous 48 heures par un badge définitif. Chaque nouvel"
       }
     ],
-    "latency_s": 0.966,
+    "latency_s": 0.964,
     "prompt_tokens": 822,
-    "completion_tokens": 38,
+    "completion_tokens": 57,
     "judge": {
       "faithfulness": 5,
       "correctness": 5,
       "justification": "La réponse du système est entièrement fidèle aux extraits (aucun document ne mentionne les frais de scooter) et s'abstient correctement de répondre, conformément à la réponse de référence."
     },
-    "judge_prompt_tokens": 1016,
+    "judge_prompt_tokens": 1035,
     "judge_completion_tokens": 63
   },
   {
@@ -601,7 +601,7 @@
       "produit_faq.md"
     ],
     "relevant_doc_rank": null,
-    "answer": "Je ne trouve pas cette information dans les extraits de documents fournis.",
+    "answer": "Je ne trouve pas cette information dans les extraits fournis. (guide_onboarding.md — extrait 2, note_de_frais.md — extraits 2 et 3, politique_teletravail.md — extrait 2)",
     "sources": [
       "guide_onboarding.md",
       "note_de_frais.md",
@@ -611,13 +611,13 @@
       {
         "doc": "guide_onboarding.md",
         "chunk_id": 1,
-        "score": 0.7768,
+        "score": 0.7766,
         "text": "parisien. Un badge temporaire est remis à l'accueil, puis remplacé sous 48 heures par un badge définitif. Chaque nouvel arrivant est associé à un **buddy**, volontaire choisi dans une autre équipe, qui l'accompagne pendant ses deux premières semaines. ## Semaine 1 Le programme comprend une session sécurité informatique obligatoire, une présentation des produits et un déjeuner d'équipe organisé par l'entreprise. Le collaborateur rencontre son manager pour fixer ses trois premiers objectifs. ## Plan 30-60-90 jours À 30 jours : prise en main des outils et première mission autonome. À 60 jours : participation à un projet d'équipe et premier point d'étape formel. À 90 jours : entretien de fin de"
       },
       {
         "doc": "note_de_frais.md",
         "chunk_id": 2,
-        "score": 0.7735,
+        "score": 0.7734,
         "text": "d'une facture, dans la limite de 25 euros par jour. Toute dépense dépassant un plafond requiert une validation écrite préalable du manager."
       },
       {
@@ -633,15 +633,15 @@
         "text": "euros pour un repas client sur justificatif. L'hôtel est plafonné à **120 euros par nuit** en province et 180 euros à Paris. Le kilométrage est indemnisé à **0,50 euro par kilomètre** pour l'usage du véhicule personnel. ## Transport Le train se réserve en seconde classe ; la première classe est acceptée pour les trajets de plus de trois heures. L'avion n'est autorisé que pour les trajets dépassant 500 km ou sans liaison ferroviaire directe de moins de quatre heures. ## Cas particuliers Les frais de garde d'enfants lors de déplacements professionnels sont remboursés sur présentation d'une facture, dans la limite de 25 euros par jour. Toute dépense dépassant un plafond requiert une validation"
       }
     ],
-    "latency_s": 1.239,
+    "latency_s": 1.09,
     "prompt_tokens": 725,
-    "completion_tokens": 16,
+    "completion_tokens": 52,
     "judge": {
       "faithfulness": 5,
       "correctness": 5,
-      "justification": "La réponse du système est correcte et fidèle : elle décline clairement l'absence d'information sans inventer, et la question est bien hors périmètre des extraits."
+      "justification": "La réponse du système est correcte et ne contient aucune information inventée ou contradictoire avec les extraits."
     },
-    "judge_prompt_tokens": 897,
-    "judge_completion_tokens": 57
+    "judge_prompt_tokens": 933,
+    "judge_completion_tokens": 45
   }
 ]
